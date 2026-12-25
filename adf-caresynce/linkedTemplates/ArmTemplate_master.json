@@ -7,6 +7,10 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "adf-caresynce"
 		},
+		"AzureDatabricks1_accessToken": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accessToken' of 'AzureDatabricks1'"
+		},
 		"LS_ADLS_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://caresyncestorage.dfs.core.windows.net/"
@@ -14,6 +18,18 @@
 		"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://caresynce-keyvalut.vault.azure.net/"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "caresynceserver.database.windows.net"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sql-db-caresynce"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "detabeli"
 		},
 		"LS_PostgreSql_properties_typeProperties_server": {
 			"type": "string",
@@ -27,17 +43,9 @@
 			"type": "string",
 			"defaultValue": "neondb_owner"
 		},
-		"LS_AzureSqlDatabase_properties_typeProperties_server": {
+		"AzureDatabricks1_properties_typeProperties_existingClusterId": {
 			"type": "string",
-			"defaultValue": "caresynceserver.database.windows.net"
-		},
-		"LS_AzureSqlDatabase_properties_typeProperties_database": {
-			"type": "string",
-			"defaultValue": "sql-db-caresynce"
-		},
-		"LS_AzureSqlDatabase_properties_typeProperties_userName": {
-			"type": "string",
-			"defaultValue": "detabeli"
+			"defaultValue": "1224-054549-0e8ywqk7"
 		},
 		"containerUri": {
 			"type": "string",
@@ -66,20 +74,17 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
+					"AzureDatabricks1_accessToken": {
+						"value": "[parameters('AzureDatabricks1_accessToken')]"
+					},
 					"LS_ADLS_properties_typeProperties_url": {
 						"value": "[parameters('LS_ADLS_properties_typeProperties_url')]"
 					},
 					"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
 						"value": "[parameters('LS_AzureKeyVault_properties_typeProperties_baseUrl')]"
 					},
-					"LS_PostgreSql_properties_typeProperties_server": {
-						"value": "[parameters('LS_PostgreSql_properties_typeProperties_server')]"
-					},
-					"LS_PostgreSql_properties_typeProperties_database": {
-						"value": "[parameters('LS_PostgreSql_properties_typeProperties_database')]"
-					},
-					"LS_PostgreSql_properties_typeProperties_username": {
-						"value": "[parameters('LS_PostgreSql_properties_typeProperties_username')]"
+					"AzureDatabricks1_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('AzureDatabricks1_properties_typeProperties_existingClusterId')]"
 					},
 					"LS_AzureSqlDatabase_properties_typeProperties_server": {
 						"value": "[parameters('LS_AzureSqlDatabase_properties_typeProperties_server')]"
@@ -89,6 +94,15 @@
 					},
 					"LS_AzureSqlDatabase_properties_typeProperties_userName": {
 						"value": "[parameters('LS_AzureSqlDatabase_properties_typeProperties_userName')]"
+					},
+					"LS_PostgreSql_properties_typeProperties_server": {
+						"value": "[parameters('LS_PostgreSql_properties_typeProperties_server')]"
+					},
+					"LS_PostgreSql_properties_typeProperties_database": {
+						"value": "[parameters('LS_PostgreSql_properties_typeProperties_database')]"
+					},
+					"LS_PostgreSql_properties_typeProperties_username": {
+						"value": "[parameters('LS_PostgreSql_properties_typeProperties_username')]"
 					}
 				}
 			},
