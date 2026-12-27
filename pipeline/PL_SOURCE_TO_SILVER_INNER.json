@@ -191,7 +191,7 @@
 							"type": "Expression"
 						},
 						"load_type": {
-							"value": "@activity('read_table_detail').output.load_type",
+							"value": "@activity('read_table_detail').output.firstRow.load_type",
 							"type": "Expression"
 						}
 					}
