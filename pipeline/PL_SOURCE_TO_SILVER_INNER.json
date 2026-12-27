@@ -71,7 +71,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "SELECT * from public.@{activity('read_table_detail').output.firstRow.source_table_name}\n@{\n    if(equals(activity('read_table_detail').output.firstRow.load_type,'FULL'),'',\n    concat('WHERE',activity('read_table_detail').output.firstRow.watermark_column,' >','''',variables('watermark_value'),'''') )\n\n}\n",
+							"value": "@concat('SELECT * FROM public.', activity('read_table_detail').output.firstRow.source_table_name, if(equals(activity('read_table_detail').output.firstRow.load_type, 'FULL'), '', concat(' WHERE ', activity('read_table_detail').output.firstRow.watermark_column, ' > ''', variables('watermark_value'), '''')))\n",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
@@ -187,7 +187,7 @@
 							"type": "Expression"
 						},
 						"merge_key": {
-							"value": "@coalesce(activity('read_table_detail').output.merge_keys,'')",
+							"value": "@coalesce(activity('read_table_detail').output.firstRow.merge_keys,'')",
 							"type": "Expression"
 						},
 						"load_type": {
