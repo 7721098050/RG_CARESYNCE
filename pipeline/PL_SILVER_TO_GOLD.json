@@ -136,7 +136,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"notebookPath": {
-									"value": "/caresync-repo/caresync_adb_repo/.git/Gold/NB_@{item().gold_table_name}",
+									"value": "/caresync-repo/caresync_adb_repo/Gold/NB_@{item().gold_table_name}",
 									"type": "Expression"
 								}
 							},
